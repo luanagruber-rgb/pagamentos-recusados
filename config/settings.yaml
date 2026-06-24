@@ -1,0 +1,42 @@
+spark:
+  app_name: relatorio-pagamentos-recusados
+  master: local[*]
+  config:
+    spark.sql.shuffle.partitions: "8"
+
+catalog:
+  pagamentos_bronze:
+    path: data/input/dataset-json-pagamentos/data/pagamentos
+    format: json
+    compression: gzip
+
+  pedidos_bronze:
+    path: data/input/datasets-csv-pedidos/data/pedidos
+    format: csv
+    compression: gzip
+    options:
+      sep: ";"
+      header: "true"
+
+output:
+  relatorio_pagamentos_recusados:
+    path: data/output/relatorio_pagamentos_recusados
+    format: parquet
+    mode: overwrite
+
+business:
+  filters:
+    ano_referencia: 2025
+    status_recusado: false
+    fraude_legitima: false
+
+  columns:
+    join_key: ID_PEDIDO
+    data_pedido: DATA_CRIACAO
+    forma_pagamento: FORMA_PAGAMENTO
+    uf: UF
+
+  calculations:
+    valor_total:
+      column_a: VALOR_UNITARIO
+      column_b: QUANTIDADE

@@ -1,0 +1,431 @@
+2026-06-17 20:03:38 - root - INFO - Logging configurado.
+2026-06-17 20:03:38 - session.spark_session_manager - ERROR - Java nao encontrado. Instale o Java e configure JAVA_HOME para executar o PySpark.
+2026-06-17 20:03:38 - __main__ - ERROR - Erro durante processamento: Java nao encontrado. Instale o Java e configure JAVA_HOME para executar o PySpark.
+Traceback (most recent call last):
+  File "C:\Users\crist\OneDrive\Desktop\projeto_pagamentos_recusados_pyspark\src\main.py", line 26, in main
+    spark = spark_manager.get_session()
+  File "C:\Users\crist\OneDrive\Desktop\projeto_pagamentos_recusados_pyspark\src\session\spark_session_manager.py", line 21, in get_session
+    self._ensure_java_available()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\crist\OneDrive\Desktop\projeto_pagamentos_recusados_pyspark\src\session\spark_session_manager.py", line 46, in _ensure_java_available
+    raise EnvironmentError(message)
+OSError: Java nao encontrado. Instale o Java e configure JAVA_HOME para executar o PySpark.
+2026-06-19 16:35:31 - root - INFO - Logging configurado.
+2026-06-19 16:35:31 - session.spark_session_manager - INFO - Criando SparkSession
+2026-06-19 16:35:39 - data_io.json_reader - INFO - Iniciando leitura dos pagamentos
+2026-06-19 16:35:40 - data_io.json_reader - ERROR - Erro durante processamento: [PATH_NOT_FOUND] Path does not exist: file:/home/ubuntu/environment/pagamentos-recusados/pagamentos-recusados/data/input/dataset-json-pagamentos/data/pagamentos. SQLSTATE: 42K03
+Traceback (most recent call last):
+  File "/home/ubuntu/environment/pagamentos-recusados/src/data_io/json_reader.py", line 63, in read
+    return reader.load(source.path)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/pyspark/sql/readwriter.py", line 311, in load
+    return self._df(self._jreader.load(path))
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/py4j/java_gateway.py", line 1362, in __call__
+    return_value = get_return_value(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/pyspark/errors/exceptions/captured.py", line 269, in deco
+    raise converted from None
+pyspark.errors.exceptions.captured.AnalysisException: [PATH_NOT_FOUND] Path does not exist: file:/home/ubuntu/environment/pagamentos-recusados/pagamentos-recusados/data/input/dataset-json-pagamentos/data/pagamentos. SQLSTATE: 42K03
+2026-06-19 16:35:40 - pipeline.pedidos_pipeline - ERROR - Erro durante processamento: [PATH_NOT_FOUND] Path does not exist: file:/home/ubuntu/environment/pagamentos-recusados/pagamentos-recusados/data/input/dataset-json-pagamentos/data/pagamentos. SQLSTATE: 42K03
+Traceback (most recent call last):
+  File "/home/ubuntu/environment/pagamentos-recusados/src/pipeline/pedidos_pipeline.py", line 30, in run
+    pagamentos_df = self._data_io_manager.read(self._settings.catalog["pagamentos_bronze"])
+  File "/home/ubuntu/environment/pagamentos-recusados/src/data_io/data_io_manager.py", line 25, in read
+    return reader.read(source)
+  File "/home/ubuntu/environment/pagamentos-recusados/src/data_io/json_reader.py", line 63, in read
+    return reader.load(source.path)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/pyspark/sql/readwriter.py", line 311, in load
+    return self._df(self._jreader.load(path))
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/py4j/java_gateway.py", line 1362, in __call__
+    return_value = get_return_value(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/pyspark/errors/exceptions/captured.py", line 269, in deco
+    raise converted from None
+pyspark.errors.exceptions.captured.AnalysisException: [PATH_NOT_FOUND] Path does not exist: file:/home/ubuntu/environment/pagamentos-recusados/pagamentos-recusados/data/input/dataset-json-pagamentos/data/pagamentos. SQLSTATE: 42K03
+2026-06-19 16:35:40 - __main__ - ERROR - Erro durante processamento: [PATH_NOT_FOUND] Path does not exist: file:/home/ubuntu/environment/pagamentos-recusados/pagamentos-recusados/data/input/dataset-json-pagamentos/data/pagamentos. SQLSTATE: 42K03
+Traceback (most recent call last):
+  File "/home/ubuntu/environment/pagamentos-recusados/src/main.py", line 33, in main
+    pipeline.run()
+  File "/home/ubuntu/environment/pagamentos-recusados/src/pipeline/pedidos_pipeline.py", line 30, in run
+    pagamentos_df = self._data_io_manager.read(self._settings.catalog["pagamentos_bronze"])
+  File "/home/ubuntu/environment/pagamentos-recusados/src/data_io/data_io_manager.py", line 25, in read
+    return reader.read(source)
+  File "/home/ubuntu/environment/pagamentos-recusados/src/data_io/json_reader.py", line 63, in read
+    return reader.load(source.path)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/pyspark/sql/readwriter.py", line 311, in load
+    return self._df(self._jreader.load(path))
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/py4j/java_gateway.py", line 1362, in __call__
+    return_value = get_return_value(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/pyspark/errors/exceptions/captured.py", line 269, in deco
+    raise converted from None
+pyspark.errors.exceptions.captured.AnalysisException: [PATH_NOT_FOUND] Path does not exist: file:/home/ubuntu/environment/pagamentos-recusados/pagamentos-recusados/data/input/dataset-json-pagamentos/data/pagamentos. SQLSTATE: 42K03
+2026-06-19 16:35:40 - session.spark_session_manager - INFO - Encerrando SparkSession
+2026-06-19 16:35:40 - py4j.clientserver - INFO - Closing down clientserver connection
+2026-06-21 13:10:28 - root - INFO - Logging configurado.
+2026-06-21 13:10:28 - session.spark_session_manager - INFO - Criando SparkSession
+2026-06-21 13:10:35 - data_io.json_reader - INFO - Iniciando leitura dos pagamentos
+2026-06-21 13:10:36 - data_io.json_reader - ERROR - Erro durante processamento: [PATH_NOT_FOUND] Path does not exist: file:/home/ubuntu/environment/pagamentos-recusados/pagamentos-recusados/data/input/dataset-json-pagamentos/data/pagamentos. SQLSTATE: 42K03
+Traceback (most recent call last):
+  File "/home/ubuntu/environment/pagamentos-recusados/src/data_io/json_reader.py", line 63, in read
+    return reader.load(source.path)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/pyspark/sql/readwriter.py", line 311, in load
+    return self._df(self._jreader.load(path))
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/py4j/java_gateway.py", line 1362, in __call__
+    return_value = get_return_value(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/pyspark/errors/exceptions/captured.py", line 269, in deco
+    raise converted from None
+pyspark.errors.exceptions.captured.AnalysisException: [PATH_NOT_FOUND] Path does not exist: file:/home/ubuntu/environment/pagamentos-recusados/pagamentos-recusados/data/input/dataset-json-pagamentos/data/pagamentos. SQLSTATE: 42K03
+2026-06-21 13:10:36 - pipeline.pedidos_pipeline - ERROR - Erro durante processamento: [PATH_NOT_FOUND] Path does not exist: file:/home/ubuntu/environment/pagamentos-recusados/pagamentos-recusados/data/input/dataset-json-pagamentos/data/pagamentos. SQLSTATE: 42K03
+Traceback (most recent call last):
+  File "/home/ubuntu/environment/pagamentos-recusados/src/pipeline/pedidos_pipeline.py", line 30, in run
+    pagamentos_df = self._data_io_manager.read(self._settings.catalog["pagamentos_bronze"])
+  File "/home/ubuntu/environment/pagamentos-recusados/src/data_io/data_io_manager.py", line 25, in read
+    return reader.read(source)
+  File "/home/ubuntu/environment/pagamentos-recusados/src/data_io/json_reader.py", line 63, in read
+    return reader.load(source.path)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/pyspark/sql/readwriter.py", line 311, in load
+    return self._df(self._jreader.load(path))
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/py4j/java_gateway.py", line 1362, in __call__
+    return_value = get_return_value(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/pyspark/errors/exceptions/captured.py", line 269, in deco
+    raise converted from None
+pyspark.errors.exceptions.captured.AnalysisException: [PATH_NOT_FOUND] Path does not exist: file:/home/ubuntu/environment/pagamentos-recusados/pagamentos-recusados/data/input/dataset-json-pagamentos/data/pagamentos. SQLSTATE: 42K03
+2026-06-21 13:10:36 - __main__ - ERROR - Erro durante processamento: [PATH_NOT_FOUND] Path does not exist: file:/home/ubuntu/environment/pagamentos-recusados/pagamentos-recusados/data/input/dataset-json-pagamentos/data/pagamentos. SQLSTATE: 42K03
+Traceback (most recent call last):
+  File "/home/ubuntu/environment/pagamentos-recusados/src/main.py", line 33, in main
+    pipeline.run()
+  File "/home/ubuntu/environment/pagamentos-recusados/src/pipeline/pedidos_pipeline.py", line 30, in run
+    pagamentos_df = self._data_io_manager.read(self._settings.catalog["pagamentos_bronze"])
+  File "/home/ubuntu/environment/pagamentos-recusados/src/data_io/data_io_manager.py", line 25, in read
+    return reader.read(source)
+  File "/home/ubuntu/environment/pagamentos-recusados/src/data_io/json_reader.py", line 63, in read
+    return reader.load(source.path)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/pyspark/sql/readwriter.py", line 311, in load
+    return self._df(self._jreader.load(path))
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/py4j/java_gateway.py", line 1362, in __call__
+    return_value = get_return_value(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/pyspark/errors/exceptions/captured.py", line 269, in deco
+    raise converted from None
+pyspark.errors.exceptions.captured.AnalysisException: [PATH_NOT_FOUND] Path does not exist: file:/home/ubuntu/environment/pagamentos-recusados/pagamentos-recusados/data/input/dataset-json-pagamentos/data/pagamentos. SQLSTATE: 42K03
+2026-06-21 13:10:36 - session.spark_session_manager - INFO - Encerrando SparkSession
+2026-06-21 13:10:37 - py4j.clientserver - INFO - Closing down clientserver connection
+2026-06-21 13:11:22 - root - INFO - Logging configurado.
+2026-06-21 13:11:22 - session.spark_session_manager - INFO - Criando SparkSession
+2026-06-21 13:11:29 - data_io.json_reader - INFO - Iniciando leitura dos pagamentos
+2026-06-21 13:11:30 - data_io.json_reader - ERROR - Erro durante processamento: [PATH_NOT_FOUND] Path does not exist: file:/home/ubuntu/environment/pagamentos-recusados/pagamentos-recusados/data/input/dataset-json-pagamentos/data/pagamentos. SQLSTATE: 42K03
+Traceback (most recent call last):
+  File "/home/ubuntu/environment/pagamentos-recusados/src/data_io/json_reader.py", line 63, in read
+    return reader.load(source.path)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/pyspark/sql/readwriter.py", line 311, in load
+    return self._df(self._jreader.load(path))
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/py4j/java_gateway.py", line 1362, in __call__
+    return_value = get_return_value(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/pyspark/errors/exceptions/captured.py", line 269, in deco
+    raise converted from None
+pyspark.errors.exceptions.captured.AnalysisException: [PATH_NOT_FOUND] Path does not exist: file:/home/ubuntu/environment/pagamentos-recusados/pagamentos-recusados/data/input/dataset-json-pagamentos/data/pagamentos. SQLSTATE: 42K03
+2026-06-21 13:11:30 - pipeline.pedidos_pipeline - ERROR - Erro durante processamento: [PATH_NOT_FOUND] Path does not exist: file:/home/ubuntu/environment/pagamentos-recusados/pagamentos-recusados/data/input/dataset-json-pagamentos/data/pagamentos. SQLSTATE: 42K03
+Traceback (most recent call last):
+  File "/home/ubuntu/environment/pagamentos-recusados/src/pipeline/pedidos_pipeline.py", line 30, in run
+    pagamentos_df = self._data_io_manager.read(self._settings.catalog["pagamentos_bronze"])
+  File "/home/ubuntu/environment/pagamentos-recusados/src/data_io/data_io_manager.py", line 25, in read
+    return reader.read(source)
+  File "/home/ubuntu/environment/pagamentos-recusados/src/data_io/json_reader.py", line 63, in read
+    return reader.load(source.path)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/pyspark/sql/readwriter.py", line 311, in load
+    return self._df(self._jreader.load(path))
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/py4j/java_gateway.py", line 1362, in __call__
+    return_value = get_return_value(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/pyspark/errors/exceptions/captured.py", line 269, in deco
+    raise converted from None
+pyspark.errors.exceptions.captured.AnalysisException: [PATH_NOT_FOUND] Path does not exist: file:/home/ubuntu/environment/pagamentos-recusados/pagamentos-recusados/data/input/dataset-json-pagamentos/data/pagamentos. SQLSTATE: 42K03
+2026-06-21 13:11:30 - __main__ - ERROR - Erro durante processamento: [PATH_NOT_FOUND] Path does not exist: file:/home/ubuntu/environment/pagamentos-recusados/pagamentos-recusados/data/input/dataset-json-pagamentos/data/pagamentos. SQLSTATE: 42K03
+Traceback (most recent call last):
+  File "/home/ubuntu/environment/pagamentos-recusados/src/main.py", line 33, in main
+    pipeline.run()
+  File "/home/ubuntu/environment/pagamentos-recusados/src/pipeline/pedidos_pipeline.py", line 30, in run
+    pagamentos_df = self._data_io_manager.read(self._settings.catalog["pagamentos_bronze"])
+  File "/home/ubuntu/environment/pagamentos-recusados/src/data_io/data_io_manager.py", line 25, in read
+    return reader.read(source)
+  File "/home/ubuntu/environment/pagamentos-recusados/src/data_io/json_reader.py", line 63, in read
+    return reader.load(source.path)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/pyspark/sql/readwriter.py", line 311, in load
+    return self._df(self._jreader.load(path))
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/py4j/java_gateway.py", line 1362, in __call__
+    return_value = get_return_value(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/pyspark/errors/exceptions/captured.py", line 269, in deco
+    raise converted from None
+pyspark.errors.exceptions.captured.AnalysisException: [PATH_NOT_FOUND] Path does not exist: file:/home/ubuntu/environment/pagamentos-recusados/pagamentos-recusados/data/input/dataset-json-pagamentos/data/pagamentos. SQLSTATE: 42K03
+2026-06-21 13:11:30 - session.spark_session_manager - INFO - Encerrando SparkSession
+2026-06-21 13:11:31 - py4j.clientserver - INFO - Closing down clientserver connection
+2026-06-21 13:11:54 - root - INFO - Logging configurado.
+2026-06-21 13:11:54 - session.spark_session_manager - INFO - Criando SparkSession
+2026-06-21 13:12:02 - data_io.json_reader - INFO - Iniciando leitura dos pagamentos
+2026-06-21 13:12:03 - data_io.json_reader - ERROR - Erro durante processamento: [PATH_NOT_FOUND] Path does not exist: file:/data/input/dataset-json-pagamentos/data/pagamentos. SQLSTATE: 42K03
+Traceback (most recent call last):
+  File "/home/ubuntu/environment/pagamentos-recusados/src/data_io/json_reader.py", line 63, in read
+    return reader.load(source.path)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/pyspark/sql/readwriter.py", line 311, in load
+    return self._df(self._jreader.load(path))
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/py4j/java_gateway.py", line 1362, in __call__
+    return_value = get_return_value(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/pyspark/errors/exceptions/captured.py", line 269, in deco
+    raise converted from None
+pyspark.errors.exceptions.captured.AnalysisException: [PATH_NOT_FOUND] Path does not exist: file:/data/input/dataset-json-pagamentos/data/pagamentos. SQLSTATE: 42K03
+2026-06-21 13:12:03 - pipeline.pedidos_pipeline - ERROR - Erro durante processamento: [PATH_NOT_FOUND] Path does not exist: file:/data/input/dataset-json-pagamentos/data/pagamentos. SQLSTATE: 42K03
+Traceback (most recent call last):
+  File "/home/ubuntu/environment/pagamentos-recusados/src/pipeline/pedidos_pipeline.py", line 30, in run
+    pagamentos_df = self._data_io_manager.read(self._settings.catalog["pagamentos_bronze"])
+  File "/home/ubuntu/environment/pagamentos-recusados/src/data_io/data_io_manager.py", line 25, in read
+    return reader.read(source)
+  File "/home/ubuntu/environment/pagamentos-recusados/src/data_io/json_reader.py", line 63, in read
+    return reader.load(source.path)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/pyspark/sql/readwriter.py", line 311, in load
+    return self._df(self._jreader.load(path))
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/py4j/java_gateway.py", line 1362, in __call__
+    return_value = get_return_value(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/pyspark/errors/exceptions/captured.py", line 269, in deco
+    raise converted from None
+pyspark.errors.exceptions.captured.AnalysisException: [PATH_NOT_FOUND] Path does not exist: file:/data/input/dataset-json-pagamentos/data/pagamentos. SQLSTATE: 42K03
+2026-06-21 13:12:03 - __main__ - ERROR - Erro durante processamento: [PATH_NOT_FOUND] Path does not exist: file:/data/input/dataset-json-pagamentos/data/pagamentos. SQLSTATE: 42K03
+Traceback (most recent call last):
+  File "/home/ubuntu/environment/pagamentos-recusados/src/main.py", line 33, in main
+    pipeline.run()
+  File "/home/ubuntu/environment/pagamentos-recusados/src/pipeline/pedidos_pipeline.py", line 30, in run
+    pagamentos_df = self._data_io_manager.read(self._settings.catalog["pagamentos_bronze"])
+  File "/home/ubuntu/environment/pagamentos-recusados/src/data_io/data_io_manager.py", line 25, in read
+    return reader.read(source)
+  File "/home/ubuntu/environment/pagamentos-recusados/src/data_io/json_reader.py", line 63, in read
+    return reader.load(source.path)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/pyspark/sql/readwriter.py", line 311, in load
+    return self._df(self._jreader.load(path))
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/py4j/java_gateway.py", line 1362, in __call__
+    return_value = get_return_value(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/pyspark/errors/exceptions/captured.py", line 269, in deco
+    raise converted from None
+pyspark.errors.exceptions.captured.AnalysisException: [PATH_NOT_FOUND] Path does not exist: file:/data/input/dataset-json-pagamentos/data/pagamentos. SQLSTATE: 42K03
+2026-06-21 13:12:03 - session.spark_session_manager - INFO - Encerrando SparkSession
+2026-06-21 13:12:03 - py4j.clientserver - INFO - Closing down clientserver connection
+2026-06-21 13:12:14 - root - INFO - Logging configurado.
+2026-06-21 13:12:14 - session.spark_session_manager - INFO - Criando SparkSession
+2026-06-21 13:12:21 - data_io.json_reader - INFO - Iniciando leitura dos pagamentos
+2026-06-21 13:12:22 - data_io.json_reader - ERROR - Erro durante processamento: [PATH_NOT_FOUND] Path does not exist: file:/data/input/dataset-json-pagamentos/data/pagamentos. SQLSTATE: 42K03
+Traceback (most recent call last):
+  File "/home/ubuntu/environment/pagamentos-recusados/src/data_io/json_reader.py", line 63, in read
+    return reader.load(source.path)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/pyspark/sql/readwriter.py", line 311, in load
+    return self._df(self._jreader.load(path))
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/py4j/java_gateway.py", line 1362, in __call__
+    return_value = get_return_value(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/pyspark/errors/exceptions/captured.py", line 269, in deco
+    raise converted from None
+pyspark.errors.exceptions.captured.AnalysisException: [PATH_NOT_FOUND] Path does not exist: file:/data/input/dataset-json-pagamentos/data/pagamentos. SQLSTATE: 42K03
+2026-06-21 13:12:22 - pipeline.pedidos_pipeline - ERROR - Erro durante processamento: [PATH_NOT_FOUND] Path does not exist: file:/data/input/dataset-json-pagamentos/data/pagamentos. SQLSTATE: 42K03
+Traceback (most recent call last):
+  File "/home/ubuntu/environment/pagamentos-recusados/src/pipeline/pedidos_pipeline.py", line 30, in run
+    pagamentos_df = self._data_io_manager.read(self._settings.catalog["pagamentos_bronze"])
+  File "/home/ubuntu/environment/pagamentos-recusados/src/data_io/data_io_manager.py", line 25, in read
+    return reader.read(source)
+  File "/home/ubuntu/environment/pagamentos-recusados/src/data_io/json_reader.py", line 63, in read
+    return reader.load(source.path)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/pyspark/sql/readwriter.py", line 311, in load
+    return self._df(self._jreader.load(path))
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/py4j/java_gateway.py", line 1362, in __call__
+    return_value = get_return_value(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/pyspark/errors/exceptions/captured.py", line 269, in deco
+    raise converted from None
+pyspark.errors.exceptions.captured.AnalysisException: [PATH_NOT_FOUND] Path does not exist: file:/data/input/dataset-json-pagamentos/data/pagamentos. SQLSTATE: 42K03
+2026-06-21 13:12:22 - __main__ - ERROR - Erro durante processamento: [PATH_NOT_FOUND] Path does not exist: file:/data/input/dataset-json-pagamentos/data/pagamentos. SQLSTATE: 42K03
+Traceback (most recent call last):
+  File "/home/ubuntu/environment/pagamentos-recusados/src/main.py", line 33, in main
+    pipeline.run()
+  File "/home/ubuntu/environment/pagamentos-recusados/src/pipeline/pedidos_pipeline.py", line 30, in run
+    pagamentos_df = self._data_io_manager.read(self._settings.catalog["pagamentos_bronze"])
+  File "/home/ubuntu/environment/pagamentos-recusados/src/data_io/data_io_manager.py", line 25, in read
+    return reader.read(source)
+  File "/home/ubuntu/environment/pagamentos-recusados/src/data_io/json_reader.py", line 63, in read
+    return reader.load(source.path)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/pyspark/sql/readwriter.py", line 311, in load
+    return self._df(self._jreader.load(path))
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/py4j/java_gateway.py", line 1362, in __call__
+    return_value = get_return_value(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/pyspark/errors/exceptions/captured.py", line 269, in deco
+    raise converted from None
+pyspark.errors.exceptions.captured.AnalysisException: [PATH_NOT_FOUND] Path does not exist: file:/data/input/dataset-json-pagamentos/data/pagamentos. SQLSTATE: 42K03
+2026-06-21 13:12:22 - session.spark_session_manager - INFO - Encerrando SparkSession
+2026-06-21 13:12:23 - py4j.clientserver - INFO - Closing down clientserver connection
+2026-06-21 13:12:24 - root - INFO - Logging configurado.
+2026-06-21 13:12:24 - session.spark_session_manager - INFO - Criando SparkSession
+2026-06-21 13:12:32 - data_io.json_reader - INFO - Iniciando leitura dos pagamentos
+2026-06-21 13:12:33 - data_io.csv_reader - INFO - Iniciando leitura dos pedidos
+2026-06-21 13:12:33 - processing.pedidos_report_service - INFO - Aplicando filtros
+2026-06-21 13:12:35 - processing.pedidos_report_service - INFO - Realizando join
+2026-06-21 13:12:35 - processing.pedidos_report_service - INFO - Gerando relatório
+2026-06-21 13:12:35 - writers.parquet_writer - INFO - Salvando resultado
+2026-06-21 13:12:43 - session.spark_session_manager - INFO - Encerrando SparkSession
+2026-06-21 13:12:43 - py4j.clientserver - INFO - Closing down clientserver connection
+2026-06-21 13:15:28 - root - INFO - Logging configurado.
+2026-06-21 13:15:28 - session.spark_session_manager - INFO - Criando SparkSession
+2026-06-21 13:15:36 - data_io.json_reader - INFO - Iniciando leitura dos pagamentos
+2026-06-21 13:15:37 - data_io.csv_reader - INFO - Iniciando leitura dos pedidos
+2026-06-21 13:15:37 - processing.pedidos_report_service - INFO - Aplicando filtros
+2026-06-21 13:15:40 - processing.pedidos_report_service - INFO - Realizando join
+2026-06-21 13:15:40 - processing.pedidos_report_service - INFO - Gerando relatório
+2026-06-21 13:15:40 - writers.parquet_writer - INFO - Salvando resultado
+2026-06-21 13:15:47 - session.spark_session_manager - INFO - Encerrando SparkSession
+2026-06-21 13:15:48 - py4j.clientserver - INFO - Closing down clientserver connection
+2026-06-21 13:20:50 - root - INFO - Logging configurado.
+2026-06-21 13:20:50 - session.spark_session_manager - INFO - Criando SparkSession
+2026-06-21 13:20:58 - data_io.json_reader - INFO - Iniciando leitura dos pagamentos
+2026-06-21 13:20:59 - data_io.csv_reader - INFO - Iniciando leitura dos pedidos
+2026-06-21 13:20:59 - processing.pedidos_report_service - INFO - Aplicando filtros
+2026-06-21 13:21:02 - processing.pedidos_report_service - INFO - Realizando join
+2026-06-21 13:21:02 - processing.pedidos_report_service - INFO - Gerando relatório
+2026-06-21 13:21:02 - writers.parquet_writer - INFO - Salvando resultado
+2026-06-21 13:21:10 - session.spark_session_manager - INFO - Encerrando SparkSession
+2026-06-21 13:21:11 - py4j.clientserver - INFO - Closing down clientserver connection
+2026-06-21 13:26:17 - root - INFO - Logging configurado.
+2026-06-21 13:26:17 - session.spark_session_manager - INFO - Criando SparkSession
+2026-06-21 13:26:25 - data_io.json_reader - INFO - Iniciando leitura dos pagamentos
+2026-06-21 13:26:26 - data_io.csv_reader - INFO - Iniciando leitura dos pedidos
+2026-06-21 13:26:26 - processing.pedidos_report_service - INFO - Aplicando filtros
+2026-06-21 13:26:29 - processing.pedidos_report_service - INFO - Realizando join
+2026-06-21 13:26:29 - processing.pedidos_report_service - INFO - Gerando relatório
+2026-06-21 13:26:29 - writers.parquet_writer - INFO - Salvando resultado
+2026-06-21 13:26:38 - session.spark_session_manager - INFO - Encerrando SparkSession
+2026-06-21 13:26:38 - py4j.clientserver - INFO - Closing down clientserver connection
+2026-06-21 13:31:11 - root - INFO - Logging configurado.
+2026-06-21 13:31:11 - session.spark_session_manager - INFO - Criando SparkSession
+2026-06-21 13:31:18 - __main__ - ERROR - Erro durante processamento: type object 'JsonReader' has no attribute 'pagamentos_schema'
+Traceback (most recent call last):
+  File "/home/ubuntu/environment/pagamentos-recusados/src/main.py", line 27, in main
+    pagamentos_reader = JsonReader(spark, JsonReader.pagamentos_schema())
+AttributeError: type object 'JsonReader' has no attribute 'pagamentos_schema'
+2026-06-21 13:31:18 - session.spark_session_manager - INFO - Encerrando SparkSession
+2026-06-21 13:31:19 - py4j.clientserver - INFO - Closing down clientserver connection
+2026-06-21 13:33:57 - root - INFO - Logging configurado.
+2026-06-21 13:33:57 - session.spark_session_manager - INFO - Criando SparkSession
+2026-06-21 13:34:04 - data_io.json_reader - INFO - Iniciando leitura dos pagamentos
+2026-06-21 13:34:06 - data_io.csv_reader - INFO - Iniciando leitura dos pedidos
+2026-06-21 13:34:06 - processing.pedidos_report_service - INFO - Aplicando filtros
+2026-06-21 13:34:08 - processing.pedidos_report_service - INFO - Realizando join
+2026-06-21 13:34:08 - processing.pedidos_report_service - INFO - Gerando relatório
+2026-06-21 13:34:09 - writers.parquet_writer - INFO - Salvando resultado
+2026-06-21 13:34:16 - session.spark_session_manager - INFO - Encerrando SparkSession
+2026-06-21 13:34:16 - py4j.clientserver - INFO - Closing down clientserver connection
+2026-06-21 13:36:34 - root - INFO - Logging configurado.
+2026-06-21 13:36:34 - session.spark_session_manager - INFO - Criando SparkSession
+2026-06-21 13:36:41 - data_io.json_reader - INFO - Iniciando leitura dos pagamentos
+2026-06-21 13:36:43 - data_io.csv_reader - INFO - Iniciando leitura dos pedidos
+2026-06-21 13:36:43 - processing.pedidos_report_service - INFO - Aplicando filtros
+2026-06-21 13:36:45 - processing.pedidos_report_service - INFO - Realizando join
+2026-06-21 13:36:45 - processing.pedidos_report_service - INFO - Gerando relatório
+2026-06-21 13:36:45 - writers.parquet_writer - INFO - Salvando resultado
+2026-06-21 13:36:53 - session.spark_session_manager - INFO - Encerrando SparkSession
+2026-06-21 13:36:53 - py4j.clientserver - INFO - Closing down clientserver connection
+2026-06-21 13:52:18 - root - INFO - Logging configurado.
+2026-06-21 13:52:18 - session.spark_session_manager - INFO - Criando SparkSession
+2026-06-21 13:52:26 - data_io.json_reader - INFO - Iniciando leitura dos pagamentos
+2026-06-21 13:52:27 - data_io.csv_reader - INFO - Iniciando leitura dos pedidos
+2026-06-21 13:52:27 - processing.pedidos_report_service - INFO - Aplicando filtros
+2026-06-21 13:52:30 - processing.pedidos_report_service - INFO - Realizando join
+2026-06-21 13:52:30 - processing.pedidos_report_service - INFO - Gerando relatório
+2026-06-21 13:52:31 - writers.parquet_writer - INFO - Salvando resultado
+2026-06-21 13:52:38 - session.spark_session_manager - INFO - Encerrando SparkSession
+2026-06-21 13:52:38 - py4j.clientserver - INFO - Closing down clientserver connection
+2026-06-21 13:53:15 - root - INFO - Logging configurado.
+2026-06-21 13:53:15 - session.spark_session_manager - INFO - Criando SparkSession
+2026-06-21 13:53:23 - data_io.json_reader - INFO - Iniciando leitura dos pagamentos
+2026-06-21 13:53:24 - data_io.csv_reader - INFO - Iniciando leitura dos pedidos
+2026-06-21 13:53:24 - processing.pedidos_report_service - INFO - Aplicando filtros
+2026-06-21 13:53:25 - processing.pedidos_report_service - INFO - Realizando join
+2026-06-21 13:53:25 - processing.pedidos_report_service - INFO - Gerando relatório
+2026-06-21 13:53:31 - writers.parquet_writer - INFO - Salvando resultado
+2026-06-21 13:53:35 - session.spark_session_manager - INFO - Encerrando SparkSession
+2026-06-21 13:53:36 - py4j.clientserver - INFO - Closing down clientserver connection
+2026-06-21 13:54:22 - root - INFO - Logging configurado.
+2026-06-21 13:54:22 - session.spark_session_manager - INFO - Criando SparkSession
+2026-06-21 13:54:31 - data_io.json_reader - INFO - Iniciando leitura dos pagamentos
+2026-06-21 13:54:32 - data_io.csv_reader - INFO - Iniciando leitura dos pedidos
+2026-06-21 13:54:32 - processing.pedidos_report_service - INFO - Aplicando filtros
+2026-06-21 13:54:32 - processing.pedidos_report_service - INFO - Realizando join
+2026-06-21 13:54:32 - processing.pedidos_report_service - INFO - Gerando relatório
+2026-06-21 13:54:39 - writers.parquet_writer - INFO - Salvando resultado
+2026-06-21 13:54:44 - session.spark_session_manager - INFO - Encerrando SparkSession
+2026-06-21 13:54:44 - py4j.clientserver - INFO - Closing down clientserver connection
+2026-06-21 14:01:06 - root - INFO - Logging configurado.
+2026-06-21 14:01:06 - session.spark_session_manager - INFO - Criando SparkSession
+2026-06-21 14:01:13 - data_io.json_reader - INFO - Iniciando leitura dos pagamentos
+2026-06-21 14:01:15 - data_io.csv_reader - INFO - Iniciando leitura dos pedidos
+2026-06-21 14:01:15 - processing.pedidos_report_service - INFO - Aplicando filtros
+2026-06-21 14:01:15 - processing.pedidos_report_service - INFO - Realizando join
+2026-06-21 14:01:15 - processing.pedidos_report_service - INFO - Gerando relatório
+2026-06-21 14:01:15 - writers.parquet_writer - INFO - Salvando resultado
+2026-06-21 14:01:24 - session.spark_session_manager - INFO - Encerrando SparkSession
+2026-06-21 14:01:24 - py4j.clientserver - INFO - Closing down clientserver connection
+2026-06-21 14:02:55 - root - INFO - Logging configurado.
+2026-06-21 14:02:55 - session.spark_session_manager - INFO - Criando SparkSession
+2026-06-21 14:03:03 - data_io.json_reader - INFO - Iniciando leitura dos pagamentos
+2026-06-21 14:03:04 - data_io.csv_reader - INFO - Iniciando leitura dos pedidos
+2026-06-21 14:03:09 - processing.pedidos_report_service - INFO - Aplicando filtros
+2026-06-21 14:03:09 - processing.pedidos_report_service - INFO - Realizando join
+2026-06-21 14:03:09 - processing.pedidos_report_service - INFO - Gerando relatório
+2026-06-21 14:03:09 - writers.parquet_writer - INFO - Salvando resultado
+2026-06-21 14:03:15 - session.spark_session_manager - INFO - Encerrando SparkSession
+2026-06-21 14:03:15 - py4j.clientserver - INFO - Closing down clientserver connection
+2026-06-21 14:04:26 - root - INFO - Logging configurado.
+2026-06-21 14:04:26 - session.spark_session_manager - INFO - Criando SparkSession
+2026-06-21 14:04:34 - data_io.json_reader - INFO - Iniciando leitura dos pagamentos
+2026-06-21 14:04:35 - data_io.csv_reader - INFO - Iniciando leitura dos pedidos
+2026-06-21 14:04:40 - processing.pedidos_report_service - INFO - Aplicando filtros
+2026-06-21 14:04:40 - processing.pedidos_report_service - INFO - Realizando join
+2026-06-21 14:04:40 - processing.pedidos_report_service - INFO - Gerando relatório
+2026-06-21 14:04:41 - writers.parquet_writer - INFO - Salvando resultado
+2026-06-21 14:04:46 - session.spark_session_manager - INFO - Encerrando SparkSession
+2026-06-21 14:04:47 - py4j.clientserver - INFO - Closing down clientserver connection
+2026-06-21 14:23:03 - root - INFO - Logging configurado.
+2026-06-21 14:23:03 - session.spark_session_manager - INFO - Criando SparkSession
+2026-06-21 14:23:10 - data_io.json_reader - INFO - Iniciando leitura dos pagamentos
+2026-06-21 14:23:11 - data_io.csv_reader - INFO - Iniciando leitura dos pedidos
+2026-06-21 14:23:11 - processing.pedidos_report_service - INFO - Aplicando filtros
+2026-06-21 14:23:12 - processing.pedidos_report_service - INFO - Realizando join
+2026-06-21 14:23:12 - processing.pedidos_report_service - INFO - Gerando relatório
+2026-06-21 14:23:12 - writers.parquet_writer - INFO - Salvando resultado
+2026-06-21 14:23:20 - session.spark_session_manager - INFO - Encerrando SparkSession
+2026-06-21 14:23:21 - py4j.clientserver - INFO - Closing down clientserver connection
+2026-06-24 21:45:42 - root - INFO - Logging configurado.
+2026-06-24 21:45:42 - session.spark_session_manager - INFO - Criando SparkSession
+2026-06-24 21:45:50 - data_io.json_reader - INFO - Iniciando leitura dos pagamentos
+2026-06-24 21:45:51 - data_io.csv_reader - INFO - Iniciando leitura dos pedidos
+2026-06-24 21:45:51 - processing.pedidos_report_service - INFO - Aplicando filtros
+2026-06-24 21:45:52 - processing.pedidos_report_service - INFO - Realizando join
+2026-06-24 21:45:52 - processing.pedidos_report_service - INFO - Gerando relatório
+2026-06-24 21:45:52 - writers.parquet_writer - INFO - Salvando resultado
+2026-06-24 21:46:01 - session.spark_session_manager - INFO - Encerrando SparkSession
+2026-06-24 21:46:02 - py4j.clientserver - INFO - Closing down clientserver connection
+2026-06-24 22:15:02 - root - INFO - Logging configurado.
+2026-06-24 22:15:02 - session.spark_session_manager - INFO - Criando SparkSession
+2026-06-24 22:15:16 - data_io.json_reader - INFO - Iniciando leitura dos pagamentos
+2026-06-24 22:15:18 - data_io.csv_reader - INFO - Iniciando leitura dos pedidos
+2026-06-24 22:15:18 - processing.pedidos_report_service - INFO - Aplicando filtros
+2026-06-24 22:15:19 - processing.pedidos_report_service - INFO - Realizando join
+2026-06-24 22:15:19 - processing.pedidos_report_service - INFO - Gerando relatório
+2026-06-24 22:15:19 - writers.parquet_writer - INFO - Salvando resultado
+2026-06-24 22:15:27 - session.spark_session_manager - INFO - Encerrando SparkSession
+2026-06-24 22:15:28 - py4j.clientserver - INFO - Closing down clientserver connection
+2026-06-24 23:24:45 - root - INFO - Logging configurado.
+2026-06-24 23:24:45 - session.spark_session_manager - INFO - Criando SparkSession
+2026-06-24 23:24:53 - data_io.json_reader - INFO - Iniciando leitura dos pagamentos
+2026-06-24 23:24:54 - data_io.csv_reader - INFO - Iniciando leitura dos pedidos
+2026-06-24 23:24:54 - processing.pedidos_report_service - INFO - Aplicando filtros
+2026-06-24 23:24:54 - processing.pedidos_report_service - INFO - Realizando join
+2026-06-24 23:24:54 - processing.pedidos_report_service - INFO - Gerando relatório
+2026-06-24 23:24:54 - writers.parquet_writer - INFO - Salvando resultado
+2026-06-24 23:25:03 - session.spark_session_manager - INFO - Encerrando SparkSession
+2026-06-24 23:25:03 - py4j.clientserver - INFO - Closing down clientserver connection
+2026-06-24 23:38:24 - root - INFO - Logging configurado.
+2026-06-24 23:38:24 - session.spark_session_manager - INFO - Criando SparkSession
+2026-06-24 23:38:32 - data_io.json_reader - INFO - Iniciando leitura dos pagamentos
+2026-06-24 23:38:33 - data_io.csv_reader - INFO - Iniciando leitura dos pedidos
+2026-06-24 23:38:33 - processing.pedidos_report_service - INFO - Aplicando filtros
+2026-06-24 23:38:33 - processing.pedidos_report_service - INFO - Realizando join
+2026-06-24 23:38:33 - processing.pedidos_report_service - INFO - Gerando relatório
+2026-06-24 23:38:33 - writers.parquet_writer - INFO - Salvando resultado
+2026-06-24 23:38:42 - session.spark_session_manager - INFO - Encerrando SparkSession
+2026-06-24 23:38:43 - py4j.clientserver - INFO - Closing down clientserver connection
